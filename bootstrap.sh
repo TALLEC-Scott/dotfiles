@@ -13,6 +13,12 @@ if ! command -v nix >/dev/null 2>&1; then
   . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
 fi
 
+if [ -d /usr/lib/wsl/lib ] && ! cmp -s "$REPO/wsl/nix-gpu.conf" /etc/tmpfiles.d/nix-gpu.conf; then
+  echo ">> WSL: linking /run/opengl-driver/lib to the Windows GPU driver (sudo)"
+  sudo install -m 644 "$REPO/wsl/nix-gpu.conf" /etc/tmpfiles.d/nix-gpu.conf
+  sudo systemd-tmpfiles --create /etc/tmpfiles.d/nix-gpu.conf
+fi
+
 AGE_KEY="$HOME/.config/sops/age/keys.txt"
 if [ ! -f "$AGE_KEY" ]; then
   echo "!! No age key at $AGE_KEY: secrets (API keys) will not be decrypted."

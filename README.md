@@ -12,6 +12,7 @@ Everything is managed with [Nix](https://nixos.org) and [Home Manager](https://g
 - `home/personal/`: secrets, home VPN, NAS and KeePassXC sync
 - `.bashrc`, `.bash_aliases`, `.vimrc`: my shell and vim config, still usable without Nix
 - `bootstrap.sh`: setup script for a new machine
+- `wsl/nix-gpu.conf`: boot-time link from the NixOS GPU driver path to the WSL driver (installed by `bootstrap.sh`)
 
 ### **Profiles**
 
@@ -66,7 +67,7 @@ Keep an offline copy of `Passwords.kdbx` (USB or phone): the age key is inside i
 
 ### **Notes**
 - Vim plugins are installed by Nix (no more vim-plug). Add them in `home/base/vim.nix`.
-- GPU tools (nvitop, gpustat, btop) use the Windows NVIDIA driver through `/usr/lib/wsl/lib`.
+- GPU tools (nvitop, gpustat, btop, ffmpeg NVENC, CUDA) use the Windows NVIDIA driver: `bootstrap.sh` links `/run/opengl-driver/lib` (where Nix programs look) to `/usr/lib/wsl/lib`, and `bash.nix` puts it on `LD_LIBRARY_PATH` for every shell.
 - Machine-local settings go in `~/.bashrc.local` (not tracked).
 
 *Prompt*: oh-my-posh, Atomic theme. *Font*: JetBrainsMono NFM.
