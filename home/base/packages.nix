@@ -35,5 +35,8 @@
 
     uv
     nodejs             # needed by coc.nvim (vim)
+
+    # C++ tooling
+    clang-tools        # clang-tidy, clang-format (CMake's CXX_CLANG_TIDY)
   ];
 }

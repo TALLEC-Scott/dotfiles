@@ -30,6 +30,8 @@ in
 
     sessionVariables = {
       UV_MANAGED_PYTHON = "1";
+      # Nix's cmake doesn't search /usr: let it find system dev libs (OpenGL, GLFW...)
+      CMAKE_PREFIX_PATH = "/usr";
     };
 
     initExtra = ''
