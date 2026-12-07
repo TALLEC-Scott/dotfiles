@@ -16,7 +16,7 @@ Everything is managed with [Nix](https://nixos.org) and [Home Manager](https://g
 ### **Profiles**
 
 - `scott`: base + dev + personal (my PC)
-- `work`: base + dev (company machine, no personal secrets)
+- `work`: base + dev + `home/work.nix` (company machine, no personal secrets). Company SSH hosts and the Advanced Paste LLM server are read from `~/.config/dotfiles/work.json`, kept out of this repo: copy `home/work.example.json` there and fill it in.
 - `server`: base + personal
 - `minimal`: base only
 
@@ -51,7 +51,7 @@ Keep an offline copy of `Passwords.kdbx` (USB or phone): the age key is inside i
 
 ## **Usage**
 
-- `hms`: apply the config after editing it (`home-manager switch --flake ~/home/dotfiles`)
+- `hms`: apply the config after editing it (`home-manager switch --impure --flake ~/home/dotfiles`)
 - `update`: update all packages (`nix flake update` + `hms` + `uv tool upgrade --all`), then commit `flake.lock`
 - Add a package: `home/base/packages.nix` or `home/dev.nix` (search with `nix search nixpkgs <name>`)
 - Edit a secret: `sops secrets/secrets.yaml`

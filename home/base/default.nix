@@ -1,7 +1,7 @@
 { pkgs, username, homeDirectory, ... }:
 {
   # Base: shell, editor, everyday tools, Home Manager settings. Every profile includes it.
-  imports = [ ./packages.nix ./bash.nix ./vim.nix ./files.nix ./open.nix ];
+  imports = [ ./packages.nix ./bash.nix ./vim.nix ./files.nix ./open.nix ./wsl.nix ];
 
   home = {
     inherit username homeDirectory;

@@ -26,7 +26,8 @@ alias ghtmp='ghtemplate'
 alias nvitop='nvitop --colorful'
 
 # Nix / Home Manager
-alias hms='home-manager switch --flake "$DOTFILES"'
+# --impure: the work profile reads ~/.config/dotfiles/work.json (outside the repo)
+alias hms='home-manager switch --impure --flake "$DOTFILES"'
 alias update-nix='nix flake update --flake "$DOTFILES" && hms'
 alias update-uv='uv tool upgrade --all'
 alias update='update-nix && update-uv'

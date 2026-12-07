@@ -1,0 +1,21 @@
+{
+  "_comment": "Copy to ~/.config/dotfiles/work.json and fill in. Read by home/work.nix (work profile).",
+  "advancedPaste": {
+    "provider": {
+      "id": "myllm",
+      "endpoint-url": "http://llm-host.example.com:8000/v1",
+      "model-name": "org/model-name"
+    },
+    "apiKey": "unused"
+  },
+  "ssh": {
+    "host1": { "HostName": "host1.example.com", "User": "jdoe" },
+    "host2": { "HostName": "host2.example.com", "User": "jdoe" },
+    "host*": {
+      "ForwardX11": "yes",
+      "GSSAPIAuthentication": "yes",
+      "GSSAPIDelegateCredentials": "yes",
+      "PreferredAuthentications": "gssapi-with-mic,publickey,keyboard-interactive,password"
+    }
+  }
+}

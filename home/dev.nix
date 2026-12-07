@@ -40,4 +40,16 @@ in
       fi
     done
   '';
+
+  # Grok CLI, unified build (not in nixpkgs): xAI's installer, run once on switch; `grok update`
+  # keeps it current. It lands in ~/.grok and links ~/.local/bin/grok (on PATH via .bashrc).
+  # ~/.local/bin goes on PATH here too, otherwise the installer appends it to the managed ~/.bashrc.
+  home.activation.grokCli = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ ! -x "$HOME/.grok/bin/grok" ]; then
+      echo "Installing Grok CLI (unified build)"
+      PATH="$HOME/.local/bin:${lib.makeBinPath (with pkgs; [ bash curl zstd gzip coreutils gawk gnused gnugrep findutils ])}:$PATH" \
+        run ${pkgs.bash}/bin/bash -c '${pkgs.curl}/bin/curl -fsSL https://x.ai/cli/unified/install.sh | bash' \
+        || echo "warning: Grok CLI install failed" >&2
+    fi
+  '';
 }
